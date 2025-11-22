@@ -15,97 +15,27 @@ body {
 }
 
 /* === Анимированный фон звездного неба === */
-.stars-bg {
+#stars-container {
   position: fixed;
   top: 0;
   left: 0;
-  width: 1px;
-  height: 1px;
-  background: transparent;
+  width: 100%;
+  height: 100%;
   z-index: 0;
+  overflow: hidden;
 }
 
-/* Первый слой - маленькие звезды */
-.stars-bg {
-  box-shadow: 
-    120px 80px #fff, 260px 120px #fff, 380px 90px #fff, 520px 150px #fff,
-    640px 110px #fff, 780px 140px #fff, 920px 95px #fff, 1060px 125px #fff,
-    1180px 105px #fff, 1320px 135px #fff, 1460px 115px #fff, 1600px 145px #fff,
-    140px 220px #fff, 280px 260px #fff, 400px 230px #fff, 540px 270px #fff,
-    660px 240px #fff, 800px 280px #fff, 940px 235px #fff, 1080px 265px #fff,
-    1200px 245px #fff, 1340px 275px #fff, 1480px 255px #fff, 1620px 285px #fff,
-    160px 360px #fff, 300px 400px #fff, 420px 370px #fff, 560px 410px #fff,
-    680px 380px #fff, 820px 420px #fff, 960px 375px #fff, 1100px 405px #fff,
-    1220px 385px #fff, 1360px 415px #fff, 1500px 395px #fff, 1640px 425px #fff,
-    180px 500px #fff, 320px 540px #fff, 440px 510px #fff, 580px 550px #fff,
-    700px 520px #fff, 840px 560px #fff, 980px 515px #fff, 1120px 545px #fff,
-    1240px 525px #fff, 1380px 555px #fff, 1520px 535px #fff, 1660px 565px #fff,
-    200px 640px #fff, 340px 680px #fff, 460px 650px #fff, 600px 690px #fff,
-    720px 660px #fff, 860px 700px #fff, 1000px 655px #fff, 1140px 685px #fff;
-  animation: starsTwinkle1 3s ease-in-out infinite;
-}
-
-/* Второй слой - средние звезды */
-.stars-layer2 {
-  box-shadow: 
-    240px 100px #fff, 480px 180px #fff, 720px 130px #fff, 960px 200px #fff,
-    1200px 160px #fff, 1440px 210px #fff, 1680px 170px #fff,
-    180px 300px #fff, 420px 340px #fff, 660px 310px #fff, 900px 350px #fff,
-    1140px 320px #fff, 1380px 360px #fff, 1620px 330px #fff,
-    220px 480px #fff, 460px 520px #fff, 700px 490px #fff, 940px 530px #fff,
-    1180px 500px #fff, 1420px 540px #fff, 1660px 510px #fff,
-    260px 620px #fff, 500px 660px #fff, 740px 630px #fff, 980px 670px #fff;
-  animation: starsTwinkle2 4s ease-in-out infinite;
-}
-
-.stars-layer2::after {
-  content: "";
+.star {
   position: absolute;
-  width: 2px;
-  height: 2px;
-  background: transparent;
-  box-shadow: 
-    300px 120px #fff, 540px 200px #fff, 780px 150px #fff, 1020px 220px #fff,
-    1260px 180px #fff, 1500px 230px #fff,
-    240px 320px #fff, 480px 360px #fff, 720px 330px #fff, 960px 370px #fff,
-    1200px 340px #fff, 1440px 380px #fff,
-    280px 500px #fff, 520px 540px #fff, 760px 510px #fff, 1000px 550px #fff;
-}
-
-/* Третий слой - большие звезды */
-.stars-layer3 {
-  box-shadow: 
-    360px 140px #fff, 720px 240px #fff, 1080px 190px #fff, 1440px 260px #fff,
-    300px 380px #fff, 660px 420px #fff, 1020px 390px #fff, 1380px 440px #fff,
-    340px 560px #fff, 700px 600px #fff, 1060px 570px #fff, 1420px 620px #fff;
-  animation: starsTwinkle3 5s ease-in-out infinite;
-}
-
-.stars-layer3::after {
-  content: "";
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: transparent;
-  box-shadow: 
-    480px 160px #fff, 840px 280px #fff, 1200px 220px #fff, 1560px 300px #fff,
-    420px 400px #fff, 780px 460px #fff, 1140px 430px #fff, 1500px 480px #fff;
+  background: white;
+  border-radius: 50%;
+  animation: starTwinkle 3s ease-in-out infinite;
 }
 
 /* Мерцание звезд */
-@keyframes starsTwinkle1 {
+@keyframes starTwinkle {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-@keyframes starsTwinkle2 {
-  0%, 100% { opacity: 0.8; }
   50% { opacity: 0.3; }
-}
-
-@keyframes starsTwinkle3 {
-  0%, 100% { opacity: 0.9; }
-  50% { opacity: 0.4; }
 }
 
 /* === Прелоадер === */
@@ -150,22 +80,22 @@ body {
 
 /* Зеленый элемент (галочка) */
 .load hr:first-child {
-  animation: spin 5s ease infinite -3.75s, glowGreen 3s ease-in-out infinite;
+  animation: spin 3.5s ease infinite -2.625s, glowGreen 2.5s ease-in-out infinite;
 }
 
 /* Красный элемент (шестеренка) */
 .load hr:nth-child(2) {
-  animation: spin 5s ease infinite -2.5s, glowRed 3s ease-in-out infinite;
+  animation: spin 3.5s ease infinite -1.75s, glowRed 2.5s ease-in-out infinite;
 }
 
 /* Желтый элемент (молния) */
 .load hr:nth-child(3) {
-  animation: spin 5s ease infinite -1.25s, glowYellow 3s ease-in-out infinite;
+  animation: spin 3.5s ease infinite -0.875s, glowYellow 2.5s ease-in-out infinite;
 }
 
-/* Синий элемент (digital) */
+/* Фиолетовый элемент (digital) */
 .load hr:last-child {
-  animation: spin 5s ease infinite 0s, glowBlue 3s ease-in-out infinite;
+  animation: spin 3.5s ease infinite 0s, glowPurple 2.5s ease-in-out infinite;
 }
 
 /* === SVG иконки внутри === */
@@ -280,33 +210,19 @@ body {
   }
 }
 
-/* Пульсация синей неоновой тени */
-@keyframes glowBlue {
+/* Пульсация фиолетовой неоновой тени */
+@keyframes glowPurple {
   0%, 100% {
     box-shadow: 
-      0 0 8px rgba(25, 59, 72, 0.6),
-      0 0 16px rgba(25, 59, 72, 0.4),
-      inset 0 0 8px rgba(25, 59, 72, 0.2);
+      0 0 8px rgba(138, 43, 226, 0.6),
+      0 0 16px rgba(138, 43, 226, 0.4),
+      inset 0 0 8px rgba(138, 43, 226, 0.2);
   }
   50% {
     box-shadow: 
-      0 0 12px rgba(25, 59, 72, 0.9),
-      0 0 24px rgba(25, 59, 72, 0.6),
-      inset 0 0 12px rgba(25, 59, 72, 0.3);
+      0 0 12px rgba(138, 43, 226, 0.9),
+      0 0 24px rgba(138, 43, 226, 0.6),
+      inset 0 0 12px rgba(138, 43, 226, 0.3);
   }
 }
 
-/* === Контент после прелоадера === */
-main {
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  padding: 50px;
-  text-align: center;
-}
-
-main h1 {
-  color: white;
-  font-size: 3rem;
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-  margin-top: 200px;
-}
