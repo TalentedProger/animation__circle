@@ -10,18 +10,24 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (November 22, 2025)
 
+### Latest Updates
+- **Main Page Integration**: Created separate main.html page that loads after preloader completion (replaced inline "Content loaded" message with full page redirect)
+- **Dynamic Star Generation**: Replaced static CSS stars with JavaScript-generated 150 stars that appear gradually over 2 seconds with staged fade-in effect using `animation-play-state: paused` technique
+- **Faster Animation**: Accelerated circular container animation from 5s to 3.5s while maintaining smooth transitions and balanced timing
+- **Purple Neon Glow**: Replaced blue glow with vibrant purple glow (rgba 138, 43, 226) for the fourth container (digital grid icon)
+
+### Previous Enhancements
 - **Code Organization**: Split single HTML file into three separate files (index.html, styles.css, script.js) for better maintainability
-- **Animated Starry Background**: Pure CSS animated star field using three layers with twinkling effect (opacity animation). Stars positioned within viewport using box-shadow technique with coordinates ranging 0-1680px horizontally and 0-700px vertically
 - **Glassmorphism Effects**: Updated preloader elements to use semi-transparent glass effect with `backdrop-filter: blur(10px)` and `rgba(255, 255, 255, 0.1)` background
-- **Neon Glow Shadows**: Added smooth pulsating neon box-shadows (8-24px) for each element in their original colors:
+- **Neon Glow Shadows**: Added smooth pulsating neon box-shadows (8-24px) for each element:
   - Green (rgba 25, 166, 140) for checkmark element ✓
   - Red (rgba 246, 61, 58) for settings gear element ⚙
   - Yellow (rgba 253, 165, 67) for lightning bolt element ⚡
-  - Blue (rgba 25, 59, 72) for digital grid element ⧉
-- **Scale Animation**: Added subtle scale-up effect (1.15x) to active element during movement transitions for smoother animation
+  - Purple (rgba 138, 43, 226) for digital grid element ⧉
+- **Scale Animation**: Added subtle scale-up effect (1.15x) to active element during movement transitions
 - **Bug Fixes**: 
   - Fixed animation-delay conflicts that prevented all four circles from displaying
-  - Removed transform animation from stars to prevent white overlay issue
+  - Corrected star fade-in timing to prevent instant appearance
   - Reduced shadow intensity for more refined neon effect
 
 ## System Architecture
@@ -29,32 +35,37 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 
 **Static HTML Structure**
-- Single-page application with no framework dependencies
-- Uses semantic HTML5 with a preloader overlay and main content section
-- Three-layer starry background implemented using multiple div elements with CSS box-shadow animations
+- Two-page application: index.html (preloader) and main.html (main content)
+- No framework dependencies - pure vanilla HTML5
+- Preloader overlay with glassmorphism effects
+- Dynamic star container populated via JavaScript
 - Clean separation of concerns: HTML (structure), CSS (presentation), JavaScript (behavior)
 
 **Vanilla JavaScript Implementation**
 - Pure JavaScript (no frameworks or libraries)
 - Event-driven architecture using browser APIs (`window.addEventListener`)
 - State management through boolean flags (`pageLoaded`, `minTimePassed`)
-- Dual-condition loading logic: content is revealed only when both the page has fully loaded AND a minimum 5-second timer has elapsed
+- Dynamic star generation with staged appearance (150 stars over 2 seconds)
+- Animation control using `animation-play-state` to delay twinkle effect until after fade-in
+- Dual-condition loading logic: page redirects to main.html when both page load completes AND 5-second minimum timer elapses
 
 **CSS Animation System**
 - Radial gradient background for deep space night sky effect (#1b2735 to #090a0f)
-- Multi-layered star field animation using box-shadow technique for performance (three layers with different star sizes and movement speeds)
+- Dynamic star field with JavaScript-controlled fade-in and CSS twinkle animation (3s ease-in-out infinite)
 - Glassmorphism styling with backdrop-filter blur and semi-transparent backgrounds
-- Individual neon glow animations (glowGreen, glowRed, glowYellow, glowBlue) with pulsating box-shadows
-- Custom keyframe animations for the rotating preloader elements with scale transformations
+- Individual neon glow animations (glowGreen, glowRed, glowYellow, glowPurple) with pulsating box-shadows (2.5s cycles)
+- Accelerated circular container animation: 3.5s rotation cycle with scale transformations (1.15x at corners)
 - Smooth opacity transitions for preloader hide/show
 - Fixed positioning strategy for overlay elements
 
 **Loading Strategy**
 The application implements a sophisticated loading pattern:
-1. Minimum display time of 5 seconds ensures visibility on fast connections
-2. Page load detection using window.load event
-3. Graceful degradation with smooth fade transitions
-4. DOM cleanup after animation completion to prevent memory leaks
+1. Stars appear gradually over first 2 seconds (150 stars with staged delays)
+2. Minimum display time of 5 seconds ensures full animation visibility on fast connections
+3. Page load detection using window.load event
+4. Smooth fade-out of preloader (0.5s opacity transition)
+5. Page redirect to main.html after preloader completion
+6. Twinkle animation starts only after each star finishes fading in
 
 **Design Patterns**
 - Observer pattern: event listeners monitor page load state
