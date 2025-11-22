@@ -65,6 +65,7 @@ function tryHide() {
   if (pageLoaded && minTimePassed) {
     const preloader = document.getElementById("preloader");
     const mainContent = document.getElementById("main-content");
+    const starsContainer = document.getElementById("stars-container");
     
     // Плавное скрытие прелоадера
     preloader.style.opacity = "0";
@@ -72,6 +73,7 @@ function tryHide() {
     // Показ основного контента после завершения анимации
     setTimeout(() => {
       preloader.style.display = "none";
+      starsContainer.style.display = "none";
       mainContent.style.opacity = "1";
     }, 500);
   }
