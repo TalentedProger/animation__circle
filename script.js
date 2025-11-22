@@ -60,17 +60,19 @@ window.addEventListener("load", () => {
   tryHide();
 });
 
-// Функция скрытия прелоадера и перехода на главную страницу
+// Функция скрытия прелоадера и показа основного контента
 function tryHide() {
   if (pageLoaded && minTimePassed) {
     const preloader = document.getElementById("preloader");
+    const mainContent = document.getElementById("main-content");
     
     // Плавное скрытие прелоадера
     preloader.style.opacity = "0";
     
-    // Переход на главную страницу после завершения анимации
+    // Показ основного контента после завершения анимации
     setTimeout(() => {
-      window.location.href = "main.html";
+      preloader.style.display = "none";
+      mainContent.style.opacity = "1";
     }, 500);
   }
 }

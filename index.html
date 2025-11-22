@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Preloader</title>
+  <title>Главная страница</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,10 +11,17 @@
   <!-- Анимированный фон звездного неба -->
   <div id="stars-container"></div>
 
+  <!-- Прелоадер -->
   <div id="preloader">
     <div class="load">
       <hr/><hr/><hr/><hr/>
     </div>
+  </div>
+
+  <!-- Основной контент (скрыт до окончания прелоадера) -->
+  <div class="content" id="main-content">
+    <h1>Добро пожаловать!</h1>
+    <p>Главная страница успешно загружена</p>
   </div>
 
   <script src="script.js"></script>
