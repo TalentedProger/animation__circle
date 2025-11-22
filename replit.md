@@ -17,7 +17,9 @@ Preferred communication style: Simple, everyday language.
 - **Larger Containers**: Increased circular container sizing to `clamp(150px, 20vmin, 250px)` for excellent visibility on all screen sizes (minimum 250px on 1440+ screens)
 - **Smooth Animation**: Simplified to pure translation movement with 5s ease infinite timing - removed scale effects for butter-smooth motion
 - **Dynamic Star Generation**: 150 JavaScript-generated stars appear gradually over 2 seconds with staged fade-in effect using `animation-play-state: paused` technique
-- **Purple Neon Glow**: Vibrant purple glow (rgba 138, 43, 226) for the fourth container (digital grid icon)
+- **Faster Preloader**: Reduced minimum display time to 3 seconds (was 5 seconds)
+- **White Neon Glow**: Unified white neón glow for all containers - colored alternatives preserved in CSS comments for easy customization
+- **Customization Guide**: Created comprehensive CUSTOMIZATION_GUIDE.md with detailed instructions for all parameters
 
 ### Previous Enhancements
 - **Code Organization**: Split single HTML file into three separate files (index.html, styles.css, script.js) for better maintainability
@@ -67,7 +69,7 @@ Preferred communication style: Simple, everyday language.
 **Loading Strategy**
 The application implements a sophisticated loading pattern:
 1. Stars appear gradually over first 2 seconds (150 stars with staged delays)
-2. Minimum display time of 5 seconds ensures full animation visibility on fast connections
+2. Minimum display time of 3 seconds ensures full animation visibility on fast connections
 3. Page load detection using window.load event
 4. Smooth fade-out of preloader (0.5s opacity transition)
 5. Main content fades in after preloader completes (1s opacity transition)
@@ -78,6 +80,17 @@ The application implements a sophisticated loading pattern:
 - State machine: two boolean flags control preloader visibility
 - Separation of concerns: HTML structure, CSS presentation, and JavaScript behavior are cleanly separated
 - Progressive enhancement: core content is accessible even if JavaScript fails
+
+## Customization
+
+**CUSTOMIZATION_GUIDE.md** - A comprehensive guide for customizing the preloader animation. Includes detailed instructions for:
+- Adjusting timing parameters (preloader duration, animation speed, star generation)
+- Changing container sizes and spacing
+- Customizing colors and neon glow effects (white, green, red, yellow, purple)
+- Modifying animation trajectories and smoothness
+- Configuring starry background (quantity, size, speed, colors)
+- Replacing icons and styling main content
+- Ready-to-use configuration examples
 
 ## External Dependencies
 
