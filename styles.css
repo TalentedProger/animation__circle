@@ -77,24 +77,33 @@ body {
 
 /* === Анимации и неоновые тени для каждого элемента === */
 
+/* 
+  КАСТОМИЗАЦИЯ ЦВЕТОВ: Вы можете раскомментировать код ниже для использования цветных обводок
+  Доступные цвета: glowGreen (зеленый), glowRed (красный), glowYellow (желтый), glowPurple (фиолетовый)
+*/
+
 /* Зеленый элемент (галочка) */
 .load hr:first-child {
-  animation: spin 5s ease infinite -3.75s, glowGreen 2.5s ease-in-out infinite;
+  animation: spin 5s ease infinite -3.75s, glowWhite 2.5s ease-in-out infinite;
+  /* animation: spin 5s ease infinite -3.75s, glowGreen 2.5s ease-in-out infinite; */
 }
 
 /* Красный элемент (шестеренка) */
 .load hr:nth-child(2) {
-  animation: spin 5s ease infinite -2.5s, glowRed 2.5s ease-in-out infinite;
+  animation: spin 5s ease infinite -2.5s, glowWhite 2.5s ease-in-out infinite;
+  /* animation: spin 5s ease infinite -2.5s, glowRed 2.5s ease-in-out infinite; */
 }
 
 /* Желтый элемент (молния) */
 .load hr:nth-child(3) {
-  animation: spin 5s ease infinite -1.25s, glowYellow 2.5s ease-in-out infinite;
+  animation: spin 5s ease infinite -1.25s, glowWhite 2.5s ease-in-out infinite;
+  /* animation: spin 5s ease infinite -1.25s, glowYellow 2.5s ease-in-out infinite; */
 }
 
 /* Фиолетовый элемент (digital) */
 .load hr:last-child {
-  animation: spin 5s ease infinite 0s, glowPurple 2.5s ease-in-out infinite;
+  animation: spin 5s ease infinite 0s, glowWhite 2.5s ease-in-out infinite;
+  /* animation: spin 5s ease infinite 0s, glowPurple 2.5s ease-in-out infinite; */
 }
 
 /* === SVG иконки внутри === */
@@ -149,7 +158,28 @@ body {
   }
 }
 
-/* Пульсация зеленой неоновой тени (аккуратнее и меньше) */
+/* Пульсация белой неоновой тени (используется для всех контейнеров) */
+@keyframes glowWhite {
+  0%, 100% {
+    box-shadow: 
+      0 0 8px rgba(255, 255, 255, 0.6),
+      0 0 16px rgba(255, 255, 255, 0.4),
+      inset 0 0 8px rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 12px rgba(255, 255, 255, 0.9),
+      0 0 24px rgba(255, 255, 255, 0.6),
+      inset 0 0 12px rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* 
+  АЛЬТЕРНАТИВНЫЕ ЦВЕТНЫЕ НЕОНОВЫЕ ОБВОДКИ
+  Раскомментируйте нужные анимации выше и используйте их вместо glowWhite
+*/
+
+/* Пульсация зеленой неоновой тени */
 @keyframes glowGreen {
   0%, 100% {
     box-shadow: 
