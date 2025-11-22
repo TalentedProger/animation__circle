@@ -13,10 +13,10 @@ Preferred communication style: Simple, everyday language.
 ### Latest Updates
 - **Single-Page Architecture**: Consolidated into single index.html file - preloader and main content now on same page (removed main.html redirect approach)
 - **Clean Background**: Removed blur and darkening effects from preloader overlay - starry background now fully visible without visual interference
-- **Responsive Containers**: Implemented dynamic sizing using `clamp(80px, 15vmin, 150px)` for circular containers that adapt to screen width
-- **Increased Spacing**: Enlarged spacing between containers (180% vs previous 160%) for better visual separation during animation
+- **Background Cleanup**: Stars container now hides with preloader to prevent style conflicts with main page content
+- **Larger Containers**: Increased circular container sizing to `clamp(150px, 20vmin, 250px)` for excellent visibility on all screen sizes (minimum 250px on 1440+ screens)
+- **Smooth Animation**: Simplified to pure translation movement with 5s ease infinite timing - removed scale effects for butter-smooth motion
 - **Dynamic Star Generation**: 150 JavaScript-generated stars appear gradually over 2 seconds with staged fade-in effect using `animation-play-state: paused` technique
-- **Faster Animation**: 3.5s rotation cycle with scale transformations (1.15x at corners)
 - **Purple Neon Glow**: Vibrant purple glow (rgba 138, 43, 226) for the fourth container (digital grid icon)
 
 ### Previous Enhancements
@@ -51,15 +51,16 @@ Preferred communication style: Simple, everyday language.
 - Dynamic star generation with staged appearance (150 stars over 2 seconds)
 - Animation control using `animation-play-state` to delay twinkle effect until after fade-in
 - Dual-condition loading logic: preloader hides and reveals main content when both page load completes AND 5-second minimum timer elapses
+- Cleanup strategy: stars container hidden alongside preloader to avoid style conflicts with main page
 
 **CSS Animation System**
 - Radial gradient background for deep space night sky effect (#1b2735 to #090a0f)
 - Dynamic star field with JavaScript-controlled fade-in and CSS twinkle animation (3s ease-in-out infinite)
 - Glassmorphism styling on circular containers with backdrop-filter blur and semi-transparent backgrounds
 - Transparent preloader overlay (no background blur or darkening)
-- Responsive container sizing via `clamp(80px, 15vmin, 150px)` adapts to viewport
+- Responsive container sizing via `clamp(150px, 20vmin, 250px)` scales from 150px to 250px based on viewport
 - Individual neon glow animations (glowGreen, glowRed, glowYellow, glowPurple) with pulsating box-shadows (2.5s cycles)
-- Circular container animation: 3.5s rotation cycle with increased spacing (180%) and scale transformations (1.15x at corners)
+- Circular container animation: smooth 5s ease infinite cycle with pure translation (160% spacing, no scale effects)
 - Smooth opacity transitions for preloader hide/show and main content reveal
 - Fixed positioning strategy for overlay elements
 
