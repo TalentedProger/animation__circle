@@ -11,14 +11,18 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes (November 22, 2025)
 
 - **Code Organization**: Split single HTML file into three separate files (index.html, styles.css, script.js) for better maintainability
-- **Animated Starry Background**: Replaced video background with pure CSS animated star field using three parallax layers with different speeds (50s, 100s, 150s) and sizes
+- **Animated Starry Background**: Pure CSS animated star field using three layers with twinkling effect (opacity animation). Stars positioned within viewport using box-shadow technique with coordinates ranging 0-1680px horizontally and 0-700px vertically
 - **Glassmorphism Effects**: Updated preloader elements to use semi-transparent glass effect with `backdrop-filter: blur(10px)` and `rgba(255, 255, 255, 0.1)` background
-- **Neon Glow Shadows**: Added pulsating neon box-shadows for each element in their original colors:
-  - Green (rgba 25, 166, 140) for checkmark element
-  - Red (rgba 246, 61, 58) for settings gear element
-  - Yellow (rgba 253, 165, 67) for lightning bolt element
-  - Blue (rgba 25, 59, 72) for digital grid element
-- **Scale Animation**: Added smooth scale-up effect (1.3x) to active element during movement transitions in the spin keyframes
+- **Neon Glow Shadows**: Added smooth pulsating neon box-shadows (8-24px) for each element in their original colors:
+  - Green (rgba 25, 166, 140) for checkmark element ✓
+  - Red (rgba 246, 61, 58) for settings gear element ⚙
+  - Yellow (rgba 253, 165, 67) for lightning bolt element ⚡
+  - Blue (rgba 25, 59, 72) for digital grid element ⧉
+- **Scale Animation**: Added subtle scale-up effect (1.15x) to active element during movement transitions for smoother animation
+- **Bug Fixes**: 
+  - Fixed animation-delay conflicts that prevented all four circles from displaying
+  - Removed transform animation from stars to prevent white overlay issue
+  - Reduced shadow intensity for more refined neon effect
 
 ## System Architecture
 
