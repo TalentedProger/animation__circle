@@ -11,10 +11,13 @@ Preferred communication style: Simple, everyday language.
 ## Recent Changes (November 22, 2025)
 
 ### Latest Updates
-- **Main Page Integration**: Created separate main.html page that loads after preloader completion (replaced inline "Content loaded" message with full page redirect)
-- **Dynamic Star Generation**: Replaced static CSS stars with JavaScript-generated 150 stars that appear gradually over 2 seconds with staged fade-in effect using `animation-play-state: paused` technique
-- **Faster Animation**: Accelerated circular container animation from 5s to 3.5s while maintaining smooth transitions and balanced timing
-- **Purple Neon Glow**: Replaced blue glow with vibrant purple glow (rgba 138, 43, 226) for the fourth container (digital grid icon)
+- **Single-Page Architecture**: Consolidated into single index.html file - preloader and main content now on same page (removed main.html redirect approach)
+- **Clean Background**: Removed blur and darkening effects from preloader overlay - starry background now fully visible without visual interference
+- **Responsive Containers**: Implemented dynamic sizing using `clamp(80px, 15vmin, 150px)` for circular containers that adapt to screen width
+- **Increased Spacing**: Enlarged spacing between containers (180% vs previous 160%) for better visual separation during animation
+- **Dynamic Star Generation**: 150 JavaScript-generated stars appear gradually over 2 seconds with staged fade-in effect using `animation-play-state: paused` technique
+- **Faster Animation**: 3.5s rotation cycle with scale transformations (1.15x at corners)
+- **Purple Neon Glow**: Vibrant purple glow (rgba 138, 43, 226) for the fourth container (digital grid icon)
 
 ### Previous Enhancements
 - **Code Organization**: Split single HTML file into three separate files (index.html, styles.css, script.js) for better maintainability
@@ -35,9 +38,9 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 
 **Static HTML Structure**
-- Two-page application: index.html (preloader) and main.html (main content)
+- Single-page application: index.html contains both preloader and main content
 - No framework dependencies - pure vanilla HTML5
-- Preloader overlay with glassmorphism effects
+- Preloader overlay with glassmorphism effects (no background blur/darkening)
 - Dynamic star container populated via JavaScript
 - Clean separation of concerns: HTML (structure), CSS (presentation), JavaScript (behavior)
 
@@ -47,15 +50,17 @@ Preferred communication style: Simple, everyday language.
 - State management through boolean flags (`pageLoaded`, `minTimePassed`)
 - Dynamic star generation with staged appearance (150 stars over 2 seconds)
 - Animation control using `animation-play-state` to delay twinkle effect until after fade-in
-- Dual-condition loading logic: page redirects to main.html when both page load completes AND 5-second minimum timer elapses
+- Dual-condition loading logic: preloader hides and reveals main content when both page load completes AND 5-second minimum timer elapses
 
 **CSS Animation System**
 - Radial gradient background for deep space night sky effect (#1b2735 to #090a0f)
 - Dynamic star field with JavaScript-controlled fade-in and CSS twinkle animation (3s ease-in-out infinite)
-- Glassmorphism styling with backdrop-filter blur and semi-transparent backgrounds
+- Glassmorphism styling on circular containers with backdrop-filter blur and semi-transparent backgrounds
+- Transparent preloader overlay (no background blur or darkening)
+- Responsive container sizing via `clamp(80px, 15vmin, 150px)` adapts to viewport
 - Individual neon glow animations (glowGreen, glowRed, glowYellow, glowPurple) with pulsating box-shadows (2.5s cycles)
-- Accelerated circular container animation: 3.5s rotation cycle with scale transformations (1.15x at corners)
-- Smooth opacity transitions for preloader hide/show
+- Circular container animation: 3.5s rotation cycle with increased spacing (180%) and scale transformations (1.15x at corners)
+- Smooth opacity transitions for preloader hide/show and main content reveal
 - Fixed positioning strategy for overlay elements
 
 **Loading Strategy**
@@ -64,7 +69,7 @@ The application implements a sophisticated loading pattern:
 2. Minimum display time of 5 seconds ensures full animation visibility on fast connections
 3. Page load detection using window.load event
 4. Smooth fade-out of preloader (0.5s opacity transition)
-5. Page redirect to main.html after preloader completion
+5. Main content fades in after preloader completes (1s opacity transition)
 6. Twinkle animation starts only after each star finishes fading in
 
 **Design Patterns**
